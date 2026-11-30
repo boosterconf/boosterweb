@@ -700,6 +700,7 @@ a.talk {
   font-weight: var(--font-weight-header);
   text-transform: uppercase;
   margin-bottom: 0px;
+  overflow-wrap: break-word;
 }
 .talk .description .talk-type {
   display: inline-block;
