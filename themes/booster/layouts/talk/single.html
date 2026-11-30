@@ -42,23 +42,25 @@
 {{- end }}
 
 {{- define "main" }}
-<div class="program-header-join">
-    {{ $currentPage := . }}
-    {{ range .Site.Menus.main }}
-        {{ if $currentPage.HasMenuCurrent "main" . }}
-            <h1>Program</h1>
-            <ul>
-            {{ if .HasChildren }}
+{{ $currentPage := . }}
+{{ range .Site.Menus.main }}
+    {{ if $currentPage.HasMenuCurrent "main" . }}
+        {{ if .Title }}
+        <h1 class="program-header">{{- .Title -}}</h1>
+        {{ end }}
+    {{ end }}
+    {{ if $currentPage.HasMenuCurrent "main" . }}
+        <ul class="program-header-nav">
+        {{ if .HasChildren }}
                 {{ range .Children }}
                     <li class="{{ if $currentPage.HasMenuCurrent "main" . }}active{{ end }}">
                         <a href="{{ .URL }}">{{ .Name }}</a>
                     </li>
                 {{ end }}
-            {{ end }}
-            </ul>
         {{ end }}
+        </ul>
     {{ end }}
-</div>
+{{ end }}
 
 <article class="inner">
     <h2>{{ .Title | markdownify }}</h2>

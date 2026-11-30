@@ -1,22 +1,22 @@
-    <div class="program-header-join">
-        {{ $currentPage := . }}
-        {{ range .Site.Menus.main }}
-            {{ if $currentPage.HasMenuCurrent "main" . }}
-                {{ if .Title }}
-                <h1>{{- .Title -}}</h1>
-                {{ end }}
-                <ul>
-                {{ if .HasChildren }}
-                        {{ range .Children }}
-                            <li class="{{ if $currentPage.IsMenuCurrent "main" . }}active{{ end }}">
-                                <a href="{{ .URL }}">{{ .Name }}</a>
-                            </li>
-                        {{ end }}
-                {{ end }}
-                </ul>
-            {{ end }}
+{{ $currentPage := . }}
+{{ range .Site.Menus.main }}
+    {{ if $currentPage.HasMenuCurrent "main" . }}
+        {{ if .Title }}
+        <h1 class="program-header">{{- .Title -}}</h1>
         {{ end }}
-    </div>
+    {{ end }}
+    {{ if $currentPage.HasMenuCurrent "main" . }}
+        <ul class="program-header-nav program-header-nav--sticky">
+        {{ if .HasChildren }}
+                {{ range .Children }}
+                    <li class="{{ if $currentPage.IsMenuCurrent "main" . }}active{{ end }}">
+                        <a href="{{ .URL }}">{{ .Name }}</a>
+                    </li>
+                {{ end }}
+        {{ end }}
+        </ul>
+    {{ end }}
+{{ end }}
 <article>
   <div class="program-wrapper">
     <button id="toggler" class="toggler" onClick="toggleHorizontal()">

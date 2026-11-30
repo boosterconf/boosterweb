@@ -139,7 +139,7 @@ header#main-header {
   top: 130px;
   left: 0;
   right: 0;
-  z-index: 1;
+  z-index: 2;
 }
 
 #thin-menu summary::marker {
@@ -808,29 +808,36 @@ button.toggler.toggled {
   transform: rotate(90deg);
 }
 
-.program-header-join {
-  background: var(--header-color);
+.program-header {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 36px;
+  padding-bottom: 12px;
+  margin: 0;
+  background: var(--header-color);
 }
 
-.program-header-join ul {
-  margin: 0 auto;
-  padding: 0;
-  max-width: 600px;
-  display: flex;
-  gap: 36px;
-  font-family: var(--header-font);
-  font-size: var(--body-font-size);
+.program-header-nav {
+    display: flex;
+    top: 0;
+    z-index: 1;
+    gap: 36px;
+    padding: 24px 0 0 0;
+    justify-content: center;
+    background: var(--header-color);
+    font-family: var(--header-font);
+    font-size: var(--body-font-size);
 }
 
-.program-header-join ul li {
+.program-header-nav--sticky {
+    position: sticky;
+}
+
+.program-header-nav li {
   display: block;
 }
 
-.program-header-join ul li a {
+.program-header-nav li a {
   color: var(--header-text-color);
   text-decoration: none;
   padding: 8px 16px;
@@ -843,7 +850,7 @@ button.toggler.toggled {
   border-radius: 2px;
 }
 
-.program-header-join ul li.active a {
+.program-header-nav li.active a {
   border: 2px solid var(--header-text-color);
   border-bottom: none;
   border-radius: 2px;
