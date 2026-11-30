@@ -2,9 +2,9 @@
 title: "Migrating People, Not Just Code: A Small UX Team, a Big Migration and AI"
 talk_type: "Experience report"
 type: talk
-starts_at: 2027-03-19T10:50:00Z
-ends_at: 2027-03-19T11:20:00Z
-weight: 1
+starts_at: 2027-03-18T11:50:00Z
+ends_at: 2027-03-18T12:20:00Z
+weight: 3
 authors:
     - Valentina Caruso
     - Øyvind Eliassen
