@@ -156,7 +156,7 @@ impl TryFrom<&SessionizeSession> for SessionCategory {
             "Speaker's dinner" => Ok(SessionCategory::Dinner),
             "To be announced" => Ok(SessionCategory::ToBeAnnounced),
             "Day ends" => Ok(SessionCategory::DayEnds),
-            title if { title.contains("Lunch") } => Ok(SessionCategory::Lunch),
+            title if { session.is_service_session && title.contains("Lunch") } => Ok(SessionCategory::Lunch),
             _ => {
                 let accepted_as = session
                     .categories
