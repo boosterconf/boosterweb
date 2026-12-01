@@ -172,7 +172,9 @@ authors:
         let description = session
             .description
             .clone()
-            .map_or("".to_string(), |x| format!("\n{x}"));
+            .map_or("".to_string(), |x| format!("\n{x}"))
+            .replace("\r\n\r\n", "\n\n")
+            .replace("\r\n", "  \n");
 
         // Type is period for some reason on a few session categories. Can clean up later by fixing in Hugo.
         let type_override = match session.category {
