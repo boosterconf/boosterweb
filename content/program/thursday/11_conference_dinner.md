@@ -1,6 +1,6 @@
 ---
 time: "18:00"
-location: "Speakers Dinner (location TBD)"
+location: "Speakers Dinner"
 title: "Speaker's dinner"
 type: period
 weight: 11
