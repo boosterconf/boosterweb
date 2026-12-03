@@ -216,6 +216,7 @@ impl TryFrom<(&SessionizeAllMetadata, &SessionizeDayToDayIntermediate)> for Sess
             is_english: session_metadata
                 .question_answers
                 .iter()
+                // TODO: We need to find the question_id for "Session accepted as language"
                 .find(|x| x.question_id == 114013)
                 .is_some_and(|x| x.answer_value),
             is_continuation: intermediate.continuation,
