@@ -1,5 +1,5 @@
 ---
-title: "Congratulations! Your retry logic just caused a road tarffic disaster."
+title: "Congratulations! Your retry logic just caused a road traffic disaster."
 talk_type: "Lightning Talk"
 type: talk
 starts_at: 2027-03-18T15:40:00Z
