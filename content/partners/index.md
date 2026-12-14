@@ -138,14 +138,18 @@ resources:
 #      title: Visito
 #      params:
 #        url: https://www.visito.no/
-#    - src: logos/skatteetaten.svg
-#      title: Skatteetaten
-#      params:
-#        url: https://www.skatteetaten.no/
+    - src: logos/skatteetaten.svg
+      title: Skatteetaten
+      params:
+        url: https://www.skatteetaten.no/
 #    - src: logos/silverlining.png
 #      title: SilverLining IT
 #      params:
 #        url: https://www.silverliningit.no/
+    - src: logos/variant.svg
+      title: Variant
+      params:
+        url: https://www.variant.no/
 
 ## ------==== Old Partners ====--------------------------
 #   To add one of these:
@@ -203,10 +207,6 @@ resources:
 #      title: Ulriken
 #      params:
 #        url: https://www.uc.no/nb/
-#    - src: logos/variant.png
-#      title: Variant
-#      params:
-#        url: https://www.variant.no/
 #    - src: logos/visma.png
 #      title: Visma Real Estate AS
 #      params:
