@@ -2,8 +2,8 @@
 title: "I gave my analog synthesizer a URL"
 talk_type: "Experience report"
 type: talk
-starts_at: 2027-03-19T13:30:00Z
-ends_at: 2027-03-19T14:00:00Z
+starts_at: 2027-03-19T12:30:00Z
+ends_at: 2027-03-19T13:00:00Z
 weight: 1
 authors:
     - Snorre Magnus Davøen

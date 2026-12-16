@@ -2,8 +2,8 @@
 title: "Hey There, Code. You Lovely Lovely Thing!"
 talk_type: "Experience report"
 type: talk
-starts_at: 2027-03-19T11:20:00Z
-ends_at: 2027-03-19T11:50:00Z
+starts_at: 2027-03-19T10:20:00Z
+ends_at: 2027-03-19T10:50:00Z
 weight: 2
 authors:
     - Anshika Koul

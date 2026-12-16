@@ -2,8 +2,8 @@
 title: "TypeScript lies to you: handle runtime data like a supervillain"
 talk_type: "Workshop 1,5h"
 type: talk
-starts_at: 2027-03-18T09:00:00Z
-ends_at: 2027-03-18T10:30:00Z
+starts_at: 2027-03-18T08:00:00Z
+ends_at: 2027-03-18T09:30:00Z
 weight: 1
 authors:
     - Adrian Borgund

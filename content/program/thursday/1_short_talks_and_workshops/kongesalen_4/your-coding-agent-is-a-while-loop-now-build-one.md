@@ -2,8 +2,8 @@
 title: "Your coding agent is a while loop: now build one!"
 talk_type: "Workshop 3h"
 type: talk
-starts_at: 2027-03-18T09:00:00Z
-ends_at: 2027-03-18T12:20:00Z
+starts_at: 2027-03-18T08:00:00Z
+ends_at: 2027-03-18T11:20:00Z
 weight: 1
 authors:
     - Bruno Bossola

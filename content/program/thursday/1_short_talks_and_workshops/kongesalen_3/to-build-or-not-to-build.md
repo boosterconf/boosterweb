@@ -2,8 +2,8 @@
 title: "To Build or Not to Build?"
 talk_type: "Experience report"
 type: talk
-starts_at: 2027-03-18T09:30:00Z
-ends_at: 2027-03-18T10:00:00Z
+starts_at: 2027-03-18T08:30:00Z
+ends_at: 2027-03-18T09:00:00Z
 weight: 2
 authors:
     - Helén Persson

@@ -2,8 +2,8 @@
 title: "Drowning in Code You Didn't Write: Comprehension Debt in Agentic Development"
 talk_type: "Experience report"
 type: talk
-starts_at: 2027-03-18T11:50:00Z
-ends_at: 2027-03-18T12:20:00Z
+starts_at: 2027-03-18T10:50:00Z
+ends_at: 2027-03-18T11:20:00Z
 weight: 3
 authors:
     - Dmitrijs Lebedevs

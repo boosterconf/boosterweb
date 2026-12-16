@@ -2,18 +2,18 @@
 
 use std::cmp::Ordering;
 
-use chrono::{DateTime, NaiveDate, Utc};
+use jiff::{Timestamp, civil::Date};
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct Day {
-    pub date: NaiveDate,
+    pub date: Date,
     pub time_slots: Vec<Slot>,
 }
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct Slot {
-    pub starts_at: DateTime<Utc>,
-    pub ends_at: DateTime<Utc>,
+    pub starts_at: Timestamp,
+    pub ends_at: Timestamp,
     pub rooms: Vec<Room>,
 }
 
@@ -61,8 +61,8 @@ pub struct Session {
     /// Should be in a view layer.
     pub is_continuation: bool,
     pub is_english: bool,
-    pub starts_at: DateTime<Utc>,
-    pub ends_at: DateTime<Utc>,
+    pub starts_at: Timestamp,
+    pub ends_at: Timestamp,
     pub description: Option<String>,
     pub category: SessionCategory,
     pub recording_url: Option<String>,
@@ -159,8 +159,8 @@ mod tests {
                     is_plenum_session: false,
                     is_continuation: false,
                     is_english: false,
-                    starts_at: DateTime::default(),
-                    ends_at: DateTime::default(),
+                    starts_at: Timestamp::default(),
+                    ends_at: Timestamp::default(),
                     recording_url: None,
                     description: None,
                     category: SessionCategory::Workshop90,
@@ -175,8 +175,8 @@ mod tests {
                     is_plenum_session: false,
                     is_continuation: false,
                     is_english: false,
-                    starts_at: DateTime::default(),
-                    ends_at: DateTime::default(),
+                    starts_at: Timestamp::default(),
+                    ends_at: Timestamp::default(),
                     recording_url: None,
                     description: None,
                     category: SessionCategory::ExperienceReport,
@@ -191,8 +191,8 @@ mod tests {
                     is_plenum_session: false,
                     is_continuation: false,
                     is_english: false,
-                    starts_at: DateTime::default(),
-                    ends_at: DateTime::default(),
+                    starts_at: Timestamp::default(),
+                    ends_at: Timestamp::default(),
                     recording_url: None,
                     description: None,
                     category: SessionCategory::Workshop90,
@@ -207,8 +207,8 @@ mod tests {
                     is_plenum_session: false,
                     is_continuation: false,
                     is_english: false,
-                    starts_at: DateTime::default(),
-                    ends_at: DateTime::default(),
+                    starts_at: Timestamp::default(),
+                    ends_at: Timestamp::default(),
                     recording_url: None,
                     description: None,
                     category: SessionCategory::ExperienceReport,

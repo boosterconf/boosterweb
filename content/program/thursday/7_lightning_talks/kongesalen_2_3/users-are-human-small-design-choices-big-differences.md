@@ -2,8 +2,8 @@
 title: "Users Are Human: Small Design Choices, Big Differences"
 talk_type: "Lightning Talk"
 type: talk
-starts_at: 2027-03-18T15:40:00Z
-ends_at: 2027-03-18T15:50:00Z
+starts_at: 2027-03-18T14:40:00Z
+ends_at: 2027-03-18T14:50:00Z
 weight: 2
 authors:
     - Frida Bjørnstad

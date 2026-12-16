@@ -2,8 +2,8 @@
 title: "Learn to query JSON using JSONata"
 talk_type: "Workshop 1,5h"
 type: talk
-starts_at: 2027-03-18T10:50:00Z
-ends_at: 2027-03-18T12:20:00Z
+starts_at: 2027-03-18T09:50:00Z
+ends_at: 2027-03-18T11:20:00Z
 weight: 1
 authors:
     - Ove Gram Nipen

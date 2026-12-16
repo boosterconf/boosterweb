@@ -2,8 +2,8 @@
 title: "Vil brukerne ha disse AI-greiene da? Erfaringer fra Gjensidiges Hei, Huset! satsning"
 talk_type: "Experience report"
 type: talk
-starts_at: 2027-03-18T14:30:00Z
-ends_at: 2027-03-18T15:00:00Z
+starts_at: 2027-03-18T13:30:00Z
+ends_at: 2027-03-18T14:00:00Z
 weight: 3
 authors:
     - Håvard Opheim

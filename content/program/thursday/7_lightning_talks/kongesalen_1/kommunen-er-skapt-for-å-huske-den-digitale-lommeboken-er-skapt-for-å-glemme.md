@@ -2,8 +2,8 @@
 title: "Kommunen er skapt for å huske. Den digitale lommeboken er skapt for å glemme."
 talk_type: "Lightning Talk"
 type: talk
-starts_at: 2027-03-18T15:50:00Z
-ends_at: 2027-03-18T16:00:00Z
+starts_at: 2027-03-18T14:50:00Z
+ends_at: 2027-03-18T15:00:00Z
 weight: 3
 authors:
     - Dani Marås

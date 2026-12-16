@@ -2,8 +2,8 @@
 title: "Ingenting er ditt, minst av alt sprinten, eller hvordan lage programvare som Markus Aurelius."
 talk_type: "Lightning Talk"
 type: talk
-starts_at: 2027-03-18T15:30:00Z
-ends_at: 2027-03-18T15:40:00Z
+starts_at: 2027-03-18T14:30:00Z
+ends_at: 2027-03-18T14:40:00Z
 weight: 1
 authors:
     - Ådne Forslund

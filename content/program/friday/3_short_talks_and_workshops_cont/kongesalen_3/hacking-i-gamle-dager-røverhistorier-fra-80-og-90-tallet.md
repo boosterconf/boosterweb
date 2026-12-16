@@ -2,8 +2,8 @@
 title: "Hacking i \"gamle\" dager - røverhistorier fra 80- og 90-tallet"
 talk_type: "Experience report"
 type: talk
-starts_at: 2027-03-19T10:50:00Z
-ends_at: 2027-03-19T11:20:00Z
+starts_at: 2027-03-19T09:50:00Z
+ends_at: 2027-03-19T10:20:00Z
 weight: 1
 authors:
     - Eivind Vea

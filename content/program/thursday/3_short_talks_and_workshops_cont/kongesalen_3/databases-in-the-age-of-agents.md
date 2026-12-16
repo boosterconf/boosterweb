@@ -2,8 +2,8 @@
 title: "Databases in the age of agents"
 talk_type: "Experience report"
 type: talk
-starts_at: 2027-03-18T11:20:00Z
-ends_at: 2027-03-18T11:50:00Z
+starts_at: 2027-03-18T10:20:00Z
+ends_at: 2027-03-18T10:50:00Z
 weight: 2
 authors:
     - Gülçin Yıldırım Jelinek

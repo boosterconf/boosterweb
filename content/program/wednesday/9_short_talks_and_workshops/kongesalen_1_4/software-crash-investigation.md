@@ -2,8 +2,8 @@
 title: "Software Crash Investigation"
 talk_type: "Experience report"
 type: talk
-starts_at: 2027-03-17T14:35:00Z
-ends_at: 2027-03-17T15:05:00Z
+starts_at: 2027-03-17T13:35:00Z
+ends_at: 2027-03-17T14:05:00Z
 weight: 3
 authors:
     - Jakob Endrestad Kielland

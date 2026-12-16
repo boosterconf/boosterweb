@@ -2,8 +2,8 @@
 title: "Vi versjonerer koden. Kvifor ikkje arbeidsmåten?"
 talk_type: "Lightning Talk"
 type: talk
-starts_at: 2027-03-17T12:10:00Z
-ends_at: 2027-03-17T12:20:00Z
+starts_at: 2027-03-17T11:10:00Z
+ends_at: 2027-03-17T11:20:00Z
 weight: 4
 authors:
     - Andreas Olsen Gulla

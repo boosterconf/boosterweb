@@ -1,7 +1,11 @@
-<a class='talk {{ .Param "talk_type" }}{{ if .Params.cancelled }} cancelled{{end}}' href="{{ .RelPermalink }}">
+{{ $non_continued := index (collections.Where site.RegularPages "Params.Title" .Title) 0 }}
+
+<a class='talk {{ .Param "talk_type" }}{{ if .Params.cancelled }} cancelled{{end}}' href="{{ $non_continued.RelPermalink }}">
     <div class="slot">
         <div class="description">
-            <h4>{{ if .Params.cancelled }} Cancelled: {{end}}{{.Title | markdownify }}
+            <h4>{{ if .Params.cancelled }} Cancelled: {{end}}
+                {{ if .Params.continued }} Continues: {{end}}
+                {{.Title | markdownify }}
                 {{ $files := .Page.Resources }}
             
                 {{ if $files }}
