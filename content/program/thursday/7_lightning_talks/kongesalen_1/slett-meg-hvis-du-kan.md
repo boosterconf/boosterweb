@@ -2,8 +2,8 @@
 title: "Slett meg hvis du kan"
 talk_type: "Lightning Talk"
 type: talk
-starts_at: 2027-03-18T16:00:00Z
-ends_at: 2027-03-18T16:10:00Z
+starts_at: 2027-03-18T16:00:00+01:00
+ends_at: 2027-03-18T16:10:00+01:00
 weight: 4
 authors:
     - Peter Ryen Bull

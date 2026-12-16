@@ -2,7 +2,17 @@
 
 use std::cmp::Ordering;
 
-use chrono::{DateTime, NaiveDate, Utc};
+use chrono::{DateTime, FixedOffset, NaiveDate, NaiveDateTime, TimeZone};
+use chrono_tz::Europe::Oslo;
+
+/// Interpret a naive (wall clock) date time as Norwegian local time. The
+/// conference takes place in Norway, and Sessionize gives us naive local times.
+pub fn oslo_time(naive: NaiveDateTime) -> DateTime<FixedOffset> {
+    Oslo.from_local_datetime(&naive)
+        .single()
+        .unwrap_or_else(|| panic!("Ambiguous or non-existent local time in Europe/Oslo: {naive}"))
+        .fixed_offset()
+}
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct Day {
@@ -12,8 +22,8 @@ pub struct Day {
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct Slot {
-    pub starts_at: DateTime<Utc>,
-    pub ends_at: DateTime<Utc>,
+    pub starts_at: DateTime<FixedOffset>,
+    pub ends_at: DateTime<FixedOffset>,
     pub rooms: Vec<Room>,
 }
 
@@ -61,8 +71,8 @@ pub struct Session {
     /// Should be in a view layer.
     pub is_continuation: bool,
     pub is_english: bool,
-    pub starts_at: DateTime<Utc>,
-    pub ends_at: DateTime<Utc>,
+    pub starts_at: DateTime<FixedOffset>,
+    pub ends_at: DateTime<FixedOffset>,
     pub description: Option<String>,
     pub category: SessionCategory,
     pub recording_url: Option<String>,

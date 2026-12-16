@@ -2,8 +2,8 @@
 title: "Hvem eier koden du fikk Claude til å skrive?"
 talk_type: "Lightning Talk"
 type: talk
-starts_at: 2027-03-17T11:40:00Z
-ends_at: 2027-03-17T11:50:00Z
+starts_at: 2027-03-17T11:40:00+01:00
+ends_at: 2027-03-17T11:50:00+01:00
 weight: 1
 authors:
     - Maria Stokstad

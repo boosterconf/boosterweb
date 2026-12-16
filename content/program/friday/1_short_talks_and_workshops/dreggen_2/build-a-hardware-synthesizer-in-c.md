@@ -2,8 +2,8 @@
 title: "Build a Hardware Synthesizer in C++"
 talk_type: "Workshop 3h"
 type: talk
-starts_at: 2027-03-19T09:00:00Z
-ends_at: 2027-03-19T12:20:00Z
+starts_at: 2027-03-19T09:00:00+01:00
+ends_at: 2027-03-19T12:20:00+01:00
 weight: 1
 authors:
     - Ludvig Ånestad

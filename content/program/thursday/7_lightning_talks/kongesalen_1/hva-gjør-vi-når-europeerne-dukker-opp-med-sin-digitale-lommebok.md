@@ -2,8 +2,8 @@
 title: "Hva gjør vi når europeerne dukker opp med sin digitale lommebok?"
 talk_type: "Lightning Talk"
 type: talk
-starts_at: 2027-03-18T15:40:00Z
-ends_at: 2027-03-18T15:50:00Z
+starts_at: 2027-03-18T15:40:00+01:00
+ends_at: 2027-03-18T15:50:00+01:00
 weight: 2
 authors:
     - David Gulaker

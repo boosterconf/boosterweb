@@ -128,8 +128,8 @@ impl TryFrom<(SessionizeSession, &SessionizeSessionMetadata)> for Session {
                 .find(|x| x.question_id == 114013)
                 .is_some_and(|x| x.answer_value),
             is_continuation: false,
-            starts_at: value.starts_at.and_utc(),
-            ends_at: value.ends_at.and_utc(),
+            starts_at: oslo_time(value.starts_at),
+            ends_at: oslo_time(value.ends_at),
             description: value.description,
             recording_url: metadata.recording_url.clone(),
             category,
@@ -219,8 +219,8 @@ impl TryFrom<(&SessionizeAllMetadata, &SessionizeDayToDayIntermediate)> for Sess
                 .find(|x| x.question_id == 114013)
                 .is_some_and(|x| x.answer_value),
             is_continuation: intermediate.continuation,
-            starts_at: intermediate.room.session.starts_at.and_utc(),
-            ends_at: intermediate.room.session.ends_at.and_utc(),
+            starts_at: oslo_time(intermediate.room.session.starts_at),
+            ends_at: oslo_time(intermediate.room.session.ends_at),
             recording_url: session_metadata.recording_url.clone(),
             description: intermediate.room.session.description.clone(),
             category: SessionCategory::try_from(&intermediate.room.session)?,
@@ -279,17 +279,14 @@ impl
                 .find_or_first(|session| !session.is_continuation)
                 .unwrap()
                 .starts_at,
-            ends_at: ends_at
-                .unwrap_or_else(|| {
-                    new_rooms
-                        .iter()
-                        .flat_map(|x| &x.sessions)
-                        .map(|x| x.ends_at)
-                        .max()
-                        .unwrap()
-                        .naive_utc()
-                })
-                .and_utc(),
+            ends_at: ends_at.map(oslo_time).unwrap_or_else(|| {
+                new_rooms
+                    .iter()
+                    .flat_map(|x| &x.sessions)
+                    .map(|x| x.ends_at)
+                    .max()
+                    .unwrap()
+            }),
             rooms: new_rooms,
         })
     }
@@ -338,8 +335,8 @@ impl TryFrom<(SessionizeDay, &SessionizeAllMetadata)> for Day {
                 };
 
                 slots.push(Slot {
-                    starts_at: day.date.and_utc().with_time(slot.slot_start).unwrap(),
-                    ends_at: non_content_room.session.ends_at.and_utc(),
+                    starts_at: oslo_time(day.date.date().and_time(slot.slot_start)),
+                    ends_at: oslo_time(non_content_room.session.ends_at),
                     rooms: vec![Room {
                         name: non_content_room.name.clone(),
                         sessions: vec![Session::try_from((
@@ -441,7 +438,8 @@ pub async fn fetch_profile_picture(
 mod tests {
     use std::fs;
 
-    use chrono::{NaiveDate, TimeZone, Utc};
+    use chrono::{NaiveDate, TimeZone};
+    use chrono_tz::Europe::Oslo;
 
     use super::*;
 
@@ -460,8 +458,8 @@ mod tests {
             Day {
                 date: NaiveDate::from_ymd_opt(2027, 3, 17).unwrap(),
                 time_slots: vec![Slot {
-                    starts_at: Utc.with_ymd_and_hms(2027, 3, 17, 8, 0, 0).unwrap(),
-                    ends_at: Utc.with_ymd_and_hms(2027, 3, 17, 9, 0, 0).unwrap(),
+                    starts_at: Oslo.with_ymd_and_hms(2027, 3, 17, 8, 0, 0).unwrap().fixed_offset(),
+                    ends_at: Oslo.with_ymd_and_hms(2027, 3, 17, 9, 0, 0).unwrap().fixed_offset(),
                     rooms: vec![Room {
                         name: "Reception area".to_string(),
                         sessions: vec![Session {
@@ -470,8 +468,8 @@ mod tests {
                             is_continuation: false,
                             is_service_session: true,
                             is_plenum_session: false,
-                            starts_at: Utc.with_ymd_and_hms(2027, 3, 17, 8, 0, 0).unwrap(),
-                            ends_at: Utc.with_ymd_and_hms(2027, 3, 17, 9, 0, 0).unwrap(),
+                            starts_at: Oslo.with_ymd_and_hms(2027, 3, 17, 8, 0, 0).unwrap().fixed_offset(),
+                            ends_at: Oslo.with_ymd_and_hms(2027, 3, 17, 9, 0, 0).unwrap().fixed_offset(),
                             recording_url: None,
                             description: None,
                             category: SessionCategory::Registration,
@@ -493,7 +491,7 @@ mod tests {
         assert_eq!(
             // Test a long continuation at the same time as single-slot sessions
             days[0].time_slots[0].starts_at,
-            Utc.with_ymd_and_hms(2027, 3, 17, 8, 0, 0).unwrap()
+            Oslo.with_ymd_and_hms(2027, 3, 17, 8, 0, 0).unwrap().fixed_offset()
         )
     }
 

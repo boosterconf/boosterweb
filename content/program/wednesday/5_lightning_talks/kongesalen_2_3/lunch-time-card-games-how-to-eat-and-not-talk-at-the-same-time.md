@@ -2,8 +2,8 @@
 title: "Lunch-Time Card Games: How to eat and not talk at the same time"
 talk_type: "Lightning Talk"
 type: talk
-starts_at: 2027-03-17T10:45:00Z
-ends_at: 2027-03-17T10:55:00Z
+starts_at: 2027-03-17T10:45:00+01:00
+ends_at: 2027-03-17T10:55:00+01:00
 weight: 2
 authors:
     - Michael Völkl

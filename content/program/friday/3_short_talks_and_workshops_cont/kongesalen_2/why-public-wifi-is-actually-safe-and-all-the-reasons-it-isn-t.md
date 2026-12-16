@@ -2,8 +2,8 @@
 title: "Why Public WiFi is actually safe and all the reasons it isn't"
 talk_type: "Experience report"
 type: talk
-starts_at: 2027-03-19T11:50:00Z
-ends_at: 2027-03-19T12:20:00Z
+starts_at: 2027-03-19T11:50:00+01:00
+ends_at: 2027-03-19T12:20:00+01:00
 weight: 3
 authors:
     - Philippe Haavik

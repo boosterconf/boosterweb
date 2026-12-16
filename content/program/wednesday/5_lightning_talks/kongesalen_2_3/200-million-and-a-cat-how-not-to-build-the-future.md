@@ -2,8 +2,8 @@
 title: "$200 Million and a Cat: How Not to Build the Future"
 talk_type: "Lightning Talk"
 type: talk
-starts_at: 2027-03-17T11:05:00Z
-ends_at: 2027-03-17T11:15:00Z
+starts_at: 2027-03-17T11:05:00+01:00
+ends_at: 2027-03-17T11:15:00+01:00
 weight: 4
 authors:
     - Mustafa Al-Obaidi

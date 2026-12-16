@@ -2,8 +2,8 @@
 title: "Local first: Build your own database app in the browser"
 talk_type: "Workshop 1,5h"
 type: talk
-starts_at: 2027-03-18T09:00:00Z
-ends_at: 2027-03-18T10:30:00Z
+starts_at: 2027-03-18T09:00:00+01:00
+ends_at: 2027-03-18T10:30:00+01:00
 weight: 1
 authors:
     - Øystein Øvrebø

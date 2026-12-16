@@ -335,7 +335,8 @@ impl SpeakerFiles {
 
 #[cfg(test)]
 mod tests {
-    use chrono::{TimeZone, Utc};
+    use chrono::TimeZone;
+    use chrono_tz::Europe::Oslo;
 
     use crate::domain::{Session, SessionCategory};
 
@@ -344,8 +345,8 @@ mod tests {
     #[test]
     fn test_slot_dir_name() {
         let dir_name = slot_dir_name(&Slot {
-            starts_at: Utc.with_ymd_and_hms(2026, 3, 11, 8, 0, 0).unwrap(),
-            ends_at: Utc.with_ymd_and_hms(2026, 3, 11, 9, 0, 0).unwrap(),
+            starts_at: Oslo.with_ymd_and_hms(2026, 3, 11, 8, 0, 0).unwrap().fixed_offset(),
+            ends_at: Oslo.with_ymd_and_hms(2026, 3, 11, 9, 0, 0).unwrap().fixed_offset(),
             rooms: vec![
                 Room {
                     name: "Test room 1".to_string(),
@@ -355,8 +356,8 @@ mod tests {
                         is_continuation: false,
                         is_service_session: false,
                         is_plenum_session: false,
-                        starts_at: Utc.with_ymd_and_hms(2026, 3, 12, 8, 0, 0).unwrap(),
-                        ends_at: Utc.with_ymd_and_hms(2026, 3, 12, 8, 30, 0).unwrap(),
+                        starts_at: Oslo.with_ymd_and_hms(2026, 3, 12, 8, 0, 0).unwrap().fixed_offset(),
+                        ends_at: Oslo.with_ymd_and_hms(2026, 3, 12, 8, 30, 0).unwrap().fixed_offset(),
                         recording_url: None,
                         description: Some("A test description".to_string()),
                         category: SessionCategory::ExperienceReport,
@@ -371,8 +372,8 @@ mod tests {
                         is_continuation: false,
                         is_service_session: false,
                         is_plenum_session: false,
-                        starts_at: Utc.with_ymd_and_hms(2026, 3, 12, 8, 30, 0).unwrap(),
-                        ends_at: Utc.with_ymd_and_hms(2026, 3, 12, 9, 0, 0).unwrap(),
+                        starts_at: Oslo.with_ymd_and_hms(2026, 3, 12, 8, 30, 0).unwrap().fixed_offset(),
+                        ends_at: Oslo.with_ymd_and_hms(2026, 3, 12, 9, 0, 0).unwrap().fixed_offset(),
                         recording_url: None,
                         description: Some("A test description".to_string()),
                         category: SessionCategory::ExperienceReport,
@@ -387,8 +388,8 @@ mod tests {
                         is_continuation: true,
                         is_service_session: false,
                         is_plenum_session: false,
-                        starts_at: Utc.with_ymd_and_hms(2026, 3, 12, 9, 0, 0).unwrap(),
-                        ends_at: Utc.with_ymd_and_hms(2026, 3, 12, 9, 30, 0).unwrap(),
+                        starts_at: Oslo.with_ymd_and_hms(2026, 3, 12, 9, 0, 0).unwrap().fixed_offset(),
+                        ends_at: Oslo.with_ymd_and_hms(2026, 3, 12, 9, 30, 0).unwrap().fixed_offset(),
                         recording_url: None,
                         description: Some("A test description".to_string()),
                         category: SessionCategory::Workshop90,
@@ -408,8 +409,8 @@ mod tests {
             is_continuation: false,
             is_service_session: false,
             is_plenum_session: false,
-            starts_at: Utc.with_ymd_and_hms(2026, 3, 12, 8, 0, 0).unwrap(),
-            ends_at: Utc.with_ymd_and_hms(2026, 3, 12, 9, 30, 0).unwrap(),
+            starts_at: Oslo.with_ymd_and_hms(2026, 3, 12, 8, 0, 0).unwrap().fixed_offset(),
+            ends_at: Oslo.with_ymd_and_hms(2026, 3, 12, 9, 30, 0).unwrap().fixed_offset(),
             recording_url: None,
             description: Some("A test description".to_string()),
             category: SessionCategory::Workshop90,

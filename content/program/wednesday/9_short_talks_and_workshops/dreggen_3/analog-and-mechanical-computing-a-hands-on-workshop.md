@@ -2,8 +2,8 @@
 title: "Analog and Mechanical Computing: A Hands-On Workshop"
 talk_type: "Workshop 1,5h"
 type: talk
-starts_at: 2027-03-17T13:35:00Z
-ends_at: 2027-03-17T15:05:00Z
+starts_at: 2027-03-17T13:35:00+01:00
+ends_at: 2027-03-17T15:05:00+01:00
 weight: 1
 authors:
     - Oliver Zeigermann

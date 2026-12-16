@@ -2,8 +2,8 @@
 title: "An Unnecessarily Optimal Trip to the Supermarket"
 talk_type: "Lightning Talk"
 type: talk
-starts_at: 2027-03-17T10:55:00Z
-ends_at: 2027-03-17T11:05:00Z
+starts_at: 2027-03-17T10:55:00+01:00
+ends_at: 2027-03-17T11:05:00+01:00
 weight: 3
 authors:
     - Jostein Hjortland Tysse

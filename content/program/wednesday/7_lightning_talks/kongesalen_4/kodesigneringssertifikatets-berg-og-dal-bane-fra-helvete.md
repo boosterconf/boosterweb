@@ -2,8 +2,8 @@
 title: "Kodesigneringssertifikatets berg-og-dal-bane fra helvete"
 talk_type: "Lightning Talk"
 type: talk
-starts_at: 2027-03-17T12:10:00Z
-ends_at: 2027-03-17T12:20:00Z
+starts_at: 2027-03-17T12:10:00+01:00
+ends_at: 2027-03-17T12:20:00+01:00
 weight: 4
 authors:
     - Ørjan Skotnes
