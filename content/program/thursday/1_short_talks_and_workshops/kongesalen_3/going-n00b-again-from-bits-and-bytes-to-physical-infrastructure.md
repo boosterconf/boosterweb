@@ -2,8 +2,8 @@
 title: "Going n00b again: From bits and bytes to physical infrastructure"
 talk_type: "Experience report"
 type: talk
-starts_at: 2027-03-18T09:00:00Z
-ends_at: 2027-03-18T09:30:00Z
+starts_at: 2027-03-18T09:00:00+01:00
+ends_at: 2027-03-18T09:30:00+01:00
 weight: 1
 authors:
     - Mikael Karlsson

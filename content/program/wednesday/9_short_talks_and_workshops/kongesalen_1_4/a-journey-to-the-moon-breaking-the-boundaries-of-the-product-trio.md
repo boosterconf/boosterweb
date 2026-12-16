@@ -2,8 +2,8 @@
 title: "A Journey to the Moon: Breaking the Boundaries of the Product Trio"
 talk_type: "Experience report"
 type: talk
-starts_at: 2027-03-17T14:05:00Z
-ends_at: 2027-03-17T14:35:00Z
+starts_at: 2027-03-17T14:05:00+01:00
+ends_at: 2027-03-17T14:35:00+01:00
 weight: 2
 authors:
     - Marley Kristin Singarajah

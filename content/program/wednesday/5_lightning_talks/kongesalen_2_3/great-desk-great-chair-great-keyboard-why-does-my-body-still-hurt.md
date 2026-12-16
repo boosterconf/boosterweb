@@ -2,8 +2,8 @@
 title: "Great desk, great chair, great keyboard, why does my body still hurt?"
 talk_type: "Lightning Talk"
 type: talk
-starts_at: 2027-03-17T10:35:00Z
-ends_at: 2027-03-17T10:45:00Z
+starts_at: 2027-03-17T10:35:00+01:00
+ends_at: 2027-03-17T10:45:00+01:00
 weight: 1
 authors:
     - Anders Rørvik

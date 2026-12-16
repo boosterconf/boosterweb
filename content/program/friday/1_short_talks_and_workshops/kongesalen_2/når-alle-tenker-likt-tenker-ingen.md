@@ -2,8 +2,8 @@
 title: "Når alle tenker likt, tenker ingen"
 talk_type: "Experience report"
 type: talk
-starts_at: 2027-03-19T10:00:00Z
-ends_at: 2027-03-19T10:30:00Z
+starts_at: 2027-03-19T10:00:00+01:00
+ends_at: 2027-03-19T10:30:00+01:00
 weight: 3
 authors:
     - Terje Heen

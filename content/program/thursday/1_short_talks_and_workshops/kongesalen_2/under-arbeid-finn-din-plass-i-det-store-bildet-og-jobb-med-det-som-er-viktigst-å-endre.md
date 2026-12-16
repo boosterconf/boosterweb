@@ -2,8 +2,8 @@
 title: "(Under arbeid) Finn din plass i det store bildet og jobb med det som er viktigst å endre"
 talk_type: "Experience report"
 type: talk
-starts_at: 2027-03-18T10:00:00Z
-ends_at: 2027-03-18T10:30:00Z
+starts_at: 2027-03-18T10:00:00+01:00
+ends_at: 2027-03-18T10:30:00+01:00
 weight: 3
 authors:
     - Andreas Sætersdal Hartveit

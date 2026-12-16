@@ -2,8 +2,8 @@
 title: "Når regresjonen blir automatisert: hvor skaper testeren mest verdi?"
 talk_type: "Lightning Talk"
 type: talk
-starts_at: 2027-03-17T12:00:00Z
-ends_at: 2027-03-17T12:10:00Z
+starts_at: 2027-03-17T12:00:00+01:00
+ends_at: 2027-03-17T12:10:00+01:00
 weight: 3
 authors:
     - Gerd Wiggen

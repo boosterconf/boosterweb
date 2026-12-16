@@ -2,8 +2,8 @@
 title: "The Universal ID Headache: Why Your LLM Thinks Your Pump is a Toaster"
 talk_type: "Experience report"
 type: talk
-starts_at: 2027-03-18T10:50:00Z
-ends_at: 2027-03-18T11:20:00Z
+starts_at: 2027-03-18T10:50:00+01:00
+ends_at: 2027-03-18T11:20:00+01:00
 weight: 1
 authors:
     - Rustam Mehmandarov
