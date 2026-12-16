@@ -217,7 +217,8 @@ name: "{name}"{title}
 
 #[cfg(test)]
 mod tests {
-    use chrono::{NaiveDate, TimeZone, Utc};
+    use chrono::{NaiveDate, TimeZone};
+    use chrono_tz::Europe::Oslo;
 
     use super::*;
 
@@ -275,8 +276,8 @@ menu:
                     is_continuation: false,
                     is_service_session: false,
                     is_plenum_session: false,
-                    starts_at: Utc.with_ymd_and_hms(2026, 3, 12, 7, 30, 0).unwrap(),
-                    ends_at: Utc.with_ymd_and_hms(2026, 3, 12, 9, 0, 0).unwrap(),
+                    starts_at: Oslo.with_ymd_and_hms(2026, 3, 12, 7, 30, 0).unwrap().fixed_offset(),
+                    ends_at: Oslo.with_ymd_and_hms(2026, 3, 12, 9, 0, 0).unwrap().fixed_offset(),
                     recording_url: None,
                     description: Some("A test description".to_string()),
                     category: SessionCategory::Workshop90,
@@ -306,8 +307,8 @@ weight: 1
             is_continuation: false,
             is_service_session: false,
             is_plenum_session: false,
-            starts_at: Utc.with_ymd_and_hms(2026, 3, 12, 8, 0, 0).unwrap(),
-            ends_at: Utc.with_ymd_and_hms(2026, 3, 12, 9, 30, 0).unwrap(),
+            starts_at: Oslo.with_ymd_and_hms(2026, 3, 12, 8, 0, 0).unwrap().fixed_offset(),
+            ends_at: Oslo.with_ymd_and_hms(2026, 3, 12, 9, 30, 0).unwrap().fixed_offset(),
             recording_url: Some("https://vimeo.com/123456".to_string()),
             description: Some("A test description".to_string()),
             category: SessionCategory::Workshop90,
@@ -330,8 +331,8 @@ weight: 1
 title: "Test workshop"
 talk_type: "Workshop 1,5h"
 type: talk
-starts_at: 2026-03-12T08:00:00Z
-ends_at: 2026-03-12T09:30:00Z
+starts_at: 2026-03-12T08:00:00+01:00
+ends_at: 2026-03-12T09:30:00+01:00
 recording_url: https://vimeo.com/123456
 weight: 1
 authors:
@@ -353,8 +354,8 @@ A test description
             is_continuation: false,
             is_service_session: false,
             is_plenum_session: false,
-            starts_at: Utc.with_ymd_and_hms(2026, 3, 12, 10, 15, 0).unwrap(),
-            ends_at: Utc.with_ymd_and_hms(2026, 3, 12, 10, 35, 0).unwrap(),
+            starts_at: Oslo.with_ymd_and_hms(2026, 3, 12, 10, 15, 0).unwrap().fixed_offset(),
+            ends_at: Oslo.with_ymd_and_hms(2026, 3, 12, 10, 35, 0).unwrap().fixed_offset(),
             recording_url: None,
             description: Some("A test description".to_string()),
             category: SessionCategory::Break,
