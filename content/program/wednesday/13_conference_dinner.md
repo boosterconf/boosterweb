@@ -1,5 +1,5 @@
 ---
-time: "18:00"
+starts_at: 2027-03-17T17:00:00Z
 location: "Kulturhuset"
 title: "Conference dinner"
 type: period

@@ -2,8 +2,8 @@
 title: "How we talk about AI matters"
 talk_type: "Workshop 1,5h"
 type: talk
-starts_at: 2027-03-17T13:35:00Z
-ends_at: 2027-03-17T15:05:00Z
+starts_at: 2027-03-17T12:35:00Z
+ends_at: 2027-03-17T14:05:00Z
 weight: 1
 authors:
     - Anna Kvashchuk

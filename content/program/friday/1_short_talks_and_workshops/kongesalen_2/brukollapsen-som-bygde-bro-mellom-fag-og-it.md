@@ -2,8 +2,8 @@
 title: "Brukollapsen som bygde bro mellom fag og IT"
 talk_type: "Experience report"
 type: talk
-starts_at: 2027-03-19T09:30:00Z
-ends_at: 2027-03-19T10:00:00Z
+starts_at: 2027-03-19T08:30:00Z
+ends_at: 2027-03-19T09:00:00Z
 weight: 2
 authors:
     - Anita Sengebusch

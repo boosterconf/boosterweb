@@ -2,8 +2,8 @@
 title: "Desire paths & the road to designing good services"
 talk_type: "Lightning Talk"
 type: talk
-starts_at: 2027-03-18T15:30:00Z
-ends_at: 2027-03-18T15:40:00Z
+starts_at: 2027-03-18T14:30:00Z
+ends_at: 2027-03-18T14:40:00Z
 weight: 1
 authors:
     - Lina Falk

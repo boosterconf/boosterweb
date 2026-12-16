@@ -1,7 +1,5 @@
 //! Presentation layer. Which right now means Markdown for Hugo to consume.
 
-use chrono::Datelike;
-
 use crate::domain::{
     Day, Room, Session, SessionCategory, Slot, Speaker, is_session_category_content,
     session_has_end,
@@ -41,12 +39,13 @@ fn content_session_md_type(session: &Session) -> (&'static str, Option<&'static 
 }
 
 pub fn slot_markdown(i: usize, slot: &Slot) -> String {
-    let starts_at = slot.starts_at.format("%H:%M");
-    let ends_at = slot.ends_at.format("%H:%M");
+    let starts_at = slot.starts_at.to_string();
+    let ends_at = slot.ends_at.to_string();
 
     let content = format!(
         r#"---
-time: {starts_at} - {ends_at}
+starts_at: {starts_at}
+ends_at: {ends_at}
 type: period
 weight: {i}
 ---
@@ -58,10 +57,14 @@ weight: {i}
 
 pub fn day_markdown(i: usize, day: &Day) -> String {
     let i = i + 1;
-    let day_name = day.date.format("%A");
-    let day_name_short = day.date.format("%a");
-    let day_of_month = format!("{}{}", day.date.day(), number_ordinal(day.date.day()));
-    let month = day.date.format("%B");
+    let day_name = day.date.strftime("%A");
+    let day_name_short = day.date.strftime("%a");
+    let day_of_month = format!(
+        "{}{}",
+        day.date.day(),
+        number_ordinal(day.date.day() as u32)
+    );
+    let month = day.date.strftime("%B");
 
     let content = format!(
         r#"---
@@ -102,28 +105,17 @@ weight: {i}
 pub fn session_markdown(i: usize, session: &Session, room: &Room) -> String {
     let title = session.title.replace("\"", "\\\"");
     let md_types = content_session_md_type(session);
+    let starts_at = session.starts_at.to_string();
+    let ends_at = session.ends_at.to_string();
     let type_ = md_types.0;
 
-    if session.is_continuation {
+    if is_session_category_content(&session.category) {
         let talk_type = md_types.1.unwrap_or("");
-
-        format!(
-            r#"---
-title: "Continues: {title}"
-talk_type: "{talk_type}"
-type: {type_}
-weight: {i}
----
-"#
-        )
-    } else if is_session_category_content(&session.category) {
-        let talk_type = md_types.1.unwrap_or("");
-        let starts_at = session
-            .starts_at
-            .to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
-        let ends_at = session
-            .ends_at
-            .to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
+        let continued = if session.is_continuation {
+            "\ncontinued: y".to_string()
+        } else {
+            "".to_string()
+        };
         let authors = match session.category {
             SessionCategory::ToBeAnnounced => "".to_string(),
             SessionCategory::OpenSpaces => "    - You!".to_string(),
@@ -140,7 +132,7 @@ weight: {i}
         };
         format!(
             r#"---
-title: "{title}"
+title: "{title}"{continued}
 talk_type: "{talk_type}"
 type: {type_}
 starts_at: {starts_at}
@@ -154,15 +146,10 @@ authors:
 "#
         )
     } else {
-        let starts_at = session
-            .starts_at
-            .time()
-            .format("%H:%M");
-        let ends_at = session.ends_at.time().format("%H:%M");
-        let time = if session_has_end(&session.category) {
-            format!("{starts_at} - {ends_at}")
+        let ends_at = if session_has_end(&session.category) {
+            format!("\nends_at: {}", ends_at.to_string())
         } else {
-            format!("{starts_at}")
+            "".to_string()
         };
         let location = if session.is_plenum_session {
             "".to_string()
@@ -187,7 +174,7 @@ authors:
 
         format!(
             r#"---
-time: "{time}"{location}
+starts_at: {starts_at}{ends_at}{location}
 title: "{title}"
 type: {type_override}
 weight: {i}
@@ -217,7 +204,7 @@ name: "{name}"{title}
 
 #[cfg(test)]
 mod tests {
-    use chrono::{NaiveDate, TimeZone, Utc};
+    use jiff::{self, civil::Date};
 
     use super::*;
 
@@ -241,7 +228,7 @@ mod tests {
         let res = day_markdown(
             0,
             &Day {
-                date: NaiveDate::from_ymd_opt(2026, 3, 11).unwrap(),
+                date: Date::new(2026, 3, 11).unwrap(),
                 time_slots: vec![],
             },
         );
@@ -275,8 +262,8 @@ menu:
                     is_continuation: false,
                     is_service_session: false,
                     is_plenum_session: false,
-                    starts_at: Utc.with_ymd_and_hms(2026, 3, 12, 7, 30, 0).unwrap(),
-                    ends_at: Utc.with_ymd_and_hms(2026, 3, 12, 9, 0, 0).unwrap(),
+                    starts_at: "2026-03-12T06:30:00Z".parse().unwrap(),
+                    ends_at: "2026-03-12T08:00:00Z".parse().unwrap(),
                     recording_url: None,
                     description: Some("A test description".to_string()),
                     category: SessionCategory::Workshop90,
@@ -306,8 +293,8 @@ weight: 1
             is_continuation: false,
             is_service_session: false,
             is_plenum_session: false,
-            starts_at: Utc.with_ymd_and_hms(2026, 3, 12, 8, 0, 0).unwrap(),
-            ends_at: Utc.with_ymd_and_hms(2026, 3, 12, 9, 30, 0).unwrap(),
+            starts_at: "2026-03-12T07:00:00Z".parse().unwrap(),
+            ends_at: "2026-03-12T08:30:00Z".parse().unwrap(),
             recording_url: Some("https://vimeo.com/123456".to_string()),
             description: Some("A test description".to_string()),
             category: SessionCategory::Workshop90,
@@ -330,8 +317,8 @@ weight: 1
 title: "Test workshop"
 talk_type: "Workshop 1,5h"
 type: talk
-starts_at: 2026-03-12T08:00:00Z
-ends_at: 2026-03-12T09:30:00Z
+starts_at: 2026-03-12T07:00:00Z
+ends_at: 2026-03-12T08:30:00Z
 recording_url: https://vimeo.com/123456
 weight: 1
 authors:
@@ -353,8 +340,8 @@ A test description
             is_continuation: false,
             is_service_session: false,
             is_plenum_session: false,
-            starts_at: Utc.with_ymd_and_hms(2026, 3, 12, 10, 15, 0).unwrap(),
-            ends_at: Utc.with_ymd_and_hms(2026, 3, 12, 10, 35, 0).unwrap(),
+            starts_at: "2026-03-12T09:15:00Z".parse().unwrap(),
+            ends_at: "2026-03-12T09:35:00Z".parse().unwrap(),
             recording_url: None,
             description: Some("A test description".to_string()),
             category: SessionCategory::Break,
@@ -374,7 +361,8 @@ A test description
         );
 
         let expected_md = r#"---
-time: "10:15 - 10:35"
+starts_at: 2026-03-12T09:15:00Z
+ends_at: 2026-03-12T09:35:00Z
 location: "Test room"
 title: "Break"
 type: break

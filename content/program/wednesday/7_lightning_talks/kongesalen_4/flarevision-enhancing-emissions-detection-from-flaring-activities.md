@@ -2,8 +2,8 @@
 title: "FlareVision: Enhancing emissions detection from flaring activities"
 talk_type: "Lightning Talk"
 type: talk
-starts_at: 2027-03-17T11:50:00Z
-ends_at: 2027-03-17T12:00:00Z
+starts_at: 2027-03-17T10:50:00Z
+ends_at: 2027-03-17T11:00:00Z
 weight: 2
 authors:
     - Silje Lindstad

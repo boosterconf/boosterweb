@@ -4,8 +4,8 @@
 use crate::{constants::*, domain::*};
 
 use bytes::Bytes;
-use chrono::{NaiveDateTime, NaiveTime};
 use itertools::Itertools;
+use jiff::civil::{Date, DateTime, Time};
 use serde::Deserialize;
 use tokio::join;
 
@@ -43,8 +43,8 @@ pub struct SessionizeSession {
     title: String,
     is_service_session: bool,
     is_plenum_session: bool,
-    starts_at: NaiveDateTime,
-    ends_at: NaiveDateTime,
+    starts_at: DateTime,
+    ends_at: DateTime,
     description: Option<String>,
     categories: Vec<SessionizeCategory>,
     speakers: Vec<SessionizeSpeaker>,
@@ -66,14 +66,14 @@ pub struct SessionizeCategory {
 #[derive(Debug, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SessionizeSlot {
-    slot_start: NaiveTime,
+    slot_start: Time,
     rooms: Vec<SessionizeRoom>,
 }
 
 #[derive(Debug, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SessionizeDay {
-    date: NaiveDateTime,
+    date: Date,
     time_slots: Vec<SessionizeSlot>,
 }
 
@@ -128,8 +128,8 @@ impl TryFrom<(SessionizeSession, &SessionizeSessionMetadata)> for Session {
                 .find(|x| x.question_id == 114013)
                 .is_some_and(|x| x.answer_value),
             is_continuation: false,
-            starts_at: value.starts_at.and_utc(),
-            ends_at: value.ends_at.and_utc(),
+            starts_at: value.starts_at.in_tz("Europe/Oslo").unwrap().into(),
+            ends_at: value.ends_at.in_tz("Europe/Oslo").unwrap().into(),
             description: value.description,
             recording_url: metadata.recording_url.clone(),
             category,
@@ -208,7 +208,12 @@ impl TryFrom<(&SessionizeAllMetadata, &SessionizeDayToDayIntermediate)> for Sess
             .sessions
             .iter()
             .find(|y| y.id == intermediate.room.session.id)
-            .unwrap_or_else(|| panic!("Couldn't find session metadata for session ID: {}", intermediate.room.session.id));
+            .unwrap_or_else(|| {
+                panic!(
+                    "Couldn't find session metadata for session ID: {}",
+                    intermediate.room.session.id
+                )
+            });
         Ok(Session {
             title: intermediate.room.session.title.clone(),
             is_service_session: intermediate.room.session.is_service_session,
@@ -219,8 +224,20 @@ impl TryFrom<(&SessionizeAllMetadata, &SessionizeDayToDayIntermediate)> for Sess
                 .find(|x| x.question_id == 114013)
                 .is_some_and(|x| x.answer_value),
             is_continuation: intermediate.continuation,
-            starts_at: intermediate.room.session.starts_at.and_utc(),
-            ends_at: intermediate.room.session.ends_at.and_utc(),
+            starts_at: intermediate
+                .room
+                .session
+                .starts_at
+                .in_tz("Europe/Oslo")
+                .unwrap()
+                .into(),
+            ends_at: intermediate
+                .room
+                .session
+                .ends_at
+                .in_tz("Europe/Oslo")
+                .unwrap()
+                .into(),
             recording_url: session_metadata.recording_url.clone(),
             description: intermediate.room.session.description.clone(),
             category: SessionCategory::try_from(&intermediate.room.session)?,
@@ -246,7 +263,7 @@ impl
     TryFrom<(
         &SessionizeAllMetadata,
         Vec<SessionizeDayToDayIntermediate>,
-        Option<NaiveDateTime>,
+        Option<DateTime>,
     )> for Slot
 {
     type Error = String;
@@ -255,7 +272,7 @@ impl
         (metadata, intermediates, ends_at): (
             &SessionizeAllMetadata,
             Vec<SessionizeDayToDayIntermediate>,
-            Option<NaiveDateTime>,
+            Option<DateTime>,
         ),
     ) -> Result<Self, Self::Error> {
         let new_rooms = intermediates
@@ -278,18 +295,23 @@ impl
                 .flat_map(|x| &x.sessions)
                 .find_or_first(|session| !session.is_continuation)
                 .unwrap()
-                .starts_at,
+                .starts_at
+                .clone(),
             ends_at: ends_at
                 .unwrap_or_else(|| {
                     new_rooms
                         .iter()
                         .flat_map(|x| &x.sessions)
-                        .map(|x| x.ends_at)
+                        .map(|x| x.ends_at.clone())
                         .max()
                         .unwrap()
-                        .naive_utc()
+                        .in_tz("Europe/Oslo")
+                        .unwrap()
+                        .into()
                 })
-                .and_utc(),
+                .in_tz("Europe/Oslo")
+                .unwrap()
+                .into(),
             rooms: new_rooms,
         })
     }
@@ -338,8 +360,19 @@ impl TryFrom<(SessionizeDay, &SessionizeAllMetadata)> for Day {
                 };
 
                 slots.push(Slot {
-                    starts_at: day.date.and_utc().with_time(slot.slot_start).unwrap(),
-                    ends_at: non_content_room.session.ends_at.and_utc(),
+                    //starts_at: day.date.and_utc().with_time(slot.slot_start).unwrap(),
+                    starts_at: slot
+                        .slot_start
+                        .to_datetime(day.date)
+                        .in_tz("Europe/Oslo")
+                        .unwrap()
+                        .into(),
+                    ends_at: non_content_room
+                        .session
+                        .ends_at
+                        .in_tz("Europe/Oslo")
+                        .unwrap()
+                        .into(),
                     rooms: vec![Room {
                         name: non_content_room.name.clone(),
                         sessions: vec![Session::try_from((
@@ -374,7 +407,7 @@ impl TryFrom<(SessionizeDay, &SessionizeAllMetadata)> for Day {
         }
 
         Ok(Day {
-            date: day.date.date(),
+            date: day.date,
             time_slots: slots,
         })
     }
@@ -441,7 +474,7 @@ pub async fn fetch_profile_picture(
 mod tests {
     use std::fs;
 
-    use chrono::{NaiveDate, TimeZone, Utc};
+    use jiff::civil::Date;
 
     use super::*;
 
@@ -458,10 +491,10 @@ mod tests {
         assert_eq!(
             days[0],
             Day {
-                date: NaiveDate::from_ymd_opt(2027, 3, 17).unwrap(),
+                date: Date::new(2027, 3, 17).unwrap(),
                 time_slots: vec![Slot {
-                    starts_at: Utc.with_ymd_and_hms(2027, 3, 17, 8, 0, 0).unwrap(),
-                    ends_at: Utc.with_ymd_and_hms(2027, 3, 17, 9, 0, 0).unwrap(),
+                    starts_at: "2027-03-17T07:00:00Z".parse().unwrap(),
+                    ends_at: "2027-03-17T08:00:00Z".parse().unwrap(),
                     rooms: vec![Room {
                         name: "Reception area".to_string(),
                         sessions: vec![Session {
@@ -470,8 +503,8 @@ mod tests {
                             is_continuation: false,
                             is_service_session: true,
                             is_plenum_session: false,
-                            starts_at: Utc.with_ymd_and_hms(2027, 3, 17, 8, 0, 0).unwrap(),
-                            ends_at: Utc.with_ymd_and_hms(2027, 3, 17, 9, 0, 0).unwrap(),
+                            starts_at: "2027-03-17T07:00:00Z".parse().unwrap(),
+                            ends_at: "2027-03-17T08:00:00Z".parse().unwrap(),
                             recording_url: None,
                             description: None,
                             category: SessionCategory::Registration,
@@ -493,7 +526,7 @@ mod tests {
         assert_eq!(
             // Test a long continuation at the same time as single-slot sessions
             days[0].time_slots[0].starts_at,
-            Utc.with_ymd_and_hms(2027, 3, 17, 8, 0, 0).unwrap()
+            "2027-03-17T07:00:00Z".parse().unwrap(),
         )
     }
 
@@ -509,7 +542,10 @@ mod tests {
                 name: "Test Tester".into(),
                 title: Some("Some tester".into()),
                 bio: Some("Test bio".into()),
-                profile_picture: Some(ProfilePicture {id: "https://cdn.sessionize.com/image/3fb0ef72-6ac0-42a6-a4ad-39dfa97d75f7.jpg".into()}),
+                profile_picture: Some(ProfilePicture {
+                    id: "https://cdn.sessionize.com/image/3fb0ef72-6ac0-42a6-a4ad-39dfa97d75f7.jpg"
+                        .into()
+                }),
             }
         )
     }

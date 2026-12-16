@@ -1,5 +1,5 @@
 ---
-time: "18:00"
+starts_at: 2027-03-18T17:00:00Z
 location: "Håkonshallen"
 title: "Speaker's dinner"
 type: period

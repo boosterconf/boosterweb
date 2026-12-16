@@ -1,7 +1,10 @@
+{{ $starts_at := time.AsTime .Params.starts_at | time.In "Europe/Oslo" | time.Format "15:04" }}
+{{ $ends_at := time.AsTime .Params.ends_at | time.In "Europe/Oslo" | time.Format "15:04" }}
+
 <div class="period">
     <header>
 
-            <time class="time">{{ .Params.Time }}</time>
+            <time class="time">{{ $starts_at }} - {{ $ends_at }}</time>
             {{ if .Params.Location}}
                 <span class="location">{{ .Params.Location }}</span>
             {{ end }}

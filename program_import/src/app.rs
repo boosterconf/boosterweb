@@ -47,7 +47,7 @@ pub async fn days_to_markdown(
         program_files.save_day(day, contents).await?;
 
         let last_day = day_iter.peek().is_none();
-        println!("{}{}", tree_term(vec![last_day]), day.date.format("%A"));
+        println!("{}{}", tree_term(vec![last_day]), day.date.strftime("%A"));
 
         let mut slot_iter = day.time_slots.iter().enumerate().peekable();
         while let Some((slot_i, slot)) = slot_iter.next() {
@@ -65,8 +65,8 @@ pub async fn days_to_markdown(
             println!(
                 "{}{}-{}",
                 tree_term(vec![last_day, last_slot]),
-                slot.starts_at.format("%H:%M"),
-                slot.ends_at.format("%H:%M")
+                slot.starts_at.strftime("%H:%M"),
+                slot.ends_at.strftime("%H:%M")
             );
 
             if !needs_dir {
@@ -189,7 +189,9 @@ pub async fn speakers_to_profile_pictures(
 
             for existing_pic in &existing_profile_pictures {
                 if existing_pic.1 == speaker.name && &existing_pic.0 != pic {
-                    speaker_files.remove_profile_picture(&existing_pic.0, &existing_pic.1).await?;
+                    speaker_files
+                        .remove_profile_picture(&existing_pic.0, &existing_pic.1)
+                        .await?;
                 }
             }
         }

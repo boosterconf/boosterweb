@@ -1,6 +1,6 @@
 //! File repository. All file and path handling.
 
-use std::{path::{Path, PathBuf}};
+use std::path::{Path, PathBuf};
 
 use bytes::Bytes;
 use itertools::Itertools;
@@ -76,7 +76,7 @@ impl ProgramFiles {
     }
 
     fn day_dir(&self, day: &Day) -> PathBuf {
-        let day_name = day.date.format("%A");
+        let day_name = day.date.strftime("%A");
         self.base_dir.join(day_name.to_string().to_lowercase())
     }
 
@@ -174,7 +174,7 @@ impl ProgramFiles {
         session: &Session,
         contents: String,
     ) -> Result<(), Box<dyn std::error::Error>> {
-        let day_name = day.date.format("%A");
+        let day_name = day.date.strftime("%A");
         let day_dir = self.base_dir.join(day_name.to_string().to_lowercase());
 
         let (dir, filename) = match slot_or_not {
@@ -335,8 +335,6 @@ impl SpeakerFiles {
 
 #[cfg(test)]
 mod tests {
-    use chrono::{TimeZone, Utc};
-
     use crate::domain::{Session, SessionCategory};
 
     use super::*;
@@ -344,8 +342,8 @@ mod tests {
     #[test]
     fn test_slot_dir_name() {
         let dir_name = slot_dir_name(&Slot {
-            starts_at: Utc.with_ymd_and_hms(2026, 3, 11, 8, 0, 0).unwrap(),
-            ends_at: Utc.with_ymd_and_hms(2026, 3, 11, 9, 0, 0).unwrap(),
+            starts_at: "2026-03-11T07:00:00Z".parse().unwrap(),
+            ends_at: "2026-03-11T08:00:00Z".parse().unwrap(),
             rooms: vec![
                 Room {
                     name: "Test room 1".to_string(),
@@ -355,8 +353,8 @@ mod tests {
                         is_continuation: false,
                         is_service_session: false,
                         is_plenum_session: false,
-                        starts_at: Utc.with_ymd_and_hms(2026, 3, 12, 8, 0, 0).unwrap(),
-                        ends_at: Utc.with_ymd_and_hms(2026, 3, 12, 8, 30, 0).unwrap(),
+                        starts_at: "2026-03-12T07:00:00Z".parse().unwrap(),
+                        ends_at: "2026-03-12T07:30:00Z".parse().unwrap(),
                         recording_url: None,
                         description: Some("A test description".to_string()),
                         category: SessionCategory::ExperienceReport,
@@ -371,8 +369,8 @@ mod tests {
                         is_continuation: false,
                         is_service_session: false,
                         is_plenum_session: false,
-                        starts_at: Utc.with_ymd_and_hms(2026, 3, 12, 8, 30, 0).unwrap(),
-                        ends_at: Utc.with_ymd_and_hms(2026, 3, 12, 9, 0, 0).unwrap(),
+                        starts_at: "2026-03-12T07:30:00Z".parse().unwrap(),
+                        ends_at: "2026-03-12T08:00:00Z".parse().unwrap(),
                         recording_url: None,
                         description: Some("A test description".to_string()),
                         category: SessionCategory::ExperienceReport,
@@ -387,8 +385,8 @@ mod tests {
                         is_continuation: true,
                         is_service_session: false,
                         is_plenum_session: false,
-                        starts_at: Utc.with_ymd_and_hms(2026, 3, 12, 9, 0, 0).unwrap(),
-                        ends_at: Utc.with_ymd_and_hms(2026, 3, 12, 9, 30, 0).unwrap(),
+                        starts_at: "2026-03-12T08:00:00Z".parse().unwrap(),
+                        ends_at: "2026-03-12T08:30:00Z".parse().unwrap(),
                         recording_url: None,
                         description: Some("A test description".to_string()),
                         category: SessionCategory::Workshop90,
@@ -408,8 +406,8 @@ mod tests {
             is_continuation: false,
             is_service_session: false,
             is_plenum_session: false,
-            starts_at: Utc.with_ymd_and_hms(2026, 3, 12, 8, 0, 0).unwrap(),
-            ends_at: Utc.with_ymd_and_hms(2026, 3, 12, 9, 30, 0).unwrap(),
+            starts_at: "2026-03-12T07:00:00Z".parse().unwrap(),
+            ends_at: "2026-03-12T08:30:00Z".parse().unwrap(),
             recording_url: None,
             description: Some("A test description".to_string()),
             category: SessionCategory::Workshop90,
