@@ -2,4 +2,4 @@
 name: "Andreas Jacobsen"
 title: "Partner at Prinsipalis"
 ---
-Andreas har bio!
+Andreas liker å bygge utviklerorganisasjoner hvor folk har friheten til å levere. 
