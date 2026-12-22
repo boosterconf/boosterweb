@@ -13,7 +13,7 @@ Have you ever examined a code base and wondered what thought process led to the 
 
 Who designed this?!
 
-Usually, nobody did.
+Often, nobody did.
 
 The journey from business problem to code is long and perilous, but we're so focused on the destination that we don't notice when we veer off course.
 
